@@ -18,12 +18,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: clamp(10px, 3vw, 20px);
+      padding-top: max(clamp(10px, 3vw, 20px), env(safe-area-inset-top));
+      padding-right: max(clamp(10px, 3vw, 20px), env(safe-area-inset-right));
+      padding-bottom: max(clamp(10px, 3vw, 20px), env(safe-area-inset-bottom));
+      padding-left: max(clamp(10px, 3vw, 20px), env(safe-area-inset-left));
     }
 
     h1 {
       margin-bottom: 8px;
-      font-size: 1.8rem;
+      font-size: clamp(1.35rem, 6vw, 1.8rem);
       text-align: center;
       color: #f39c12;
     }
@@ -33,6 +39,8 @@
       color: #c8d0dc;
       text-align: center;
       max-width: 720px;
+      padding-inline: 4px;
+      font-size: clamp(0.9rem, 3.5vw, 1rem);
     }
 
     .map-container {
@@ -43,6 +51,7 @@
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      touch-action: pan-y;
     }
 
     .map-image {
@@ -51,9 +60,10 @@
       display: block;
     }
 
-    /* Zone/markere interactive peste cifrele 1-6 din imagine */
+    /* pin markers 1-6 */
     .pin {
       position: absolute;
+      z-index: 2;
       width: 34px;
       height: 34px;
       background-color: rgba(243, 156, 18, 0.9);
@@ -69,6 +79,8 @@
       transform: translate(-50%, -50%);
       transition: transform 0.2s ease, background-color 0.2s ease;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .pin:hover,
@@ -79,13 +91,12 @@
       outline: none;
     }
 
-    /* Coordonate procentuale aliniate cu numerele 1-6 de pe hartă */
-    #pin-1 { top: 21%; left: 22%; }  /* 1. Universitatea Cuza */
-    #pin-2 { top: 22%; left: 41%; }  /* 2. Bojdeuca din Țicău */
-    #pin-3 { top: 20%; left: 66%; }  /* 3. Ciric */
-    #pin-4 { top: 31%; left: 45%; }  /* 4. Turnul Golia */
-    #pin-5 { top: 53%; left: 53%; }  /* 5. Palatul Culturii */
-    #pin-6 { top: 75%; left: 41%; }  /* 6. Mănăstirea Frumoasa */
+    #pin-1 { top: 20.47%; left: 22%; }  /* 1. UAIC */
+    #pin-2 { top: 17%; left: 46%; }  /* 2. Ion Creanga */
+    #pin-3 { top: 20.47%; left: 69.50%; }  /* 3. Ciric */
+    #pin-4 { top: 27%; left: 48%; }  /* 4. Golia Tower */
+    #pin-5 { top: 49%; left: 57.50%; }  /* 5. Palace of Culture */
+    #pin-6 { top: 73.50%; left: 47.50%; }  /* 6. Frumoasa Monastery */
 
     .modal {
       display: none;
@@ -131,6 +142,72 @@
       background: none;
       border: none;
       cursor: pointer;
+      width: 44px;
+      height: 44px;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        margin-bottom: 6px;
+      }
+
+      p.subtitle {
+        margin-bottom: 12px;
+        line-height: 1.35;
+      }
+
+      .map-container {
+        border-width: 2px;
+        border-radius: 8px;
+      }
+
+      .pin {
+        width: 44px;
+        height: 44px;
+        font-size: 1rem;
+      }
+
+      .modal {
+        align-items: flex-end;
+        padding: 10px;
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+      }
+
+      .modal-content {
+        max-height: calc(100dvh - 20px);
+        overflow-y: auto;
+        padding: 20px 18px;
+        border-radius: 12px 12px 8px 8px;
+      }
+
+      .modal-content h2 {
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+      }
+
+      .modal-content p {
+        font-size: 1rem;
+      }
+
+      .close-btn {
+        top: 4px;
+        right: 6px;
+      }
+    }
+
+    @media (hover: hover) {
+      .pin:hover {
+        transform: translate(-50%, -50%) scale(1.2);
+        background-color: #ffae2b;
+        z-index: 10;
+      }
+    }
+
+    @media (hover: none) {
+      .pin:active {
+        transform: translate(-50%, -50%) scale(1.12);
+        background-color: #ffae2b;
+      }
     }
 
     @keyframes fadeIn {
@@ -142,17 +219,17 @@
 <body>
 
   <h1>The Mystery of the Iași Mosaic</h1>
-  <p class="subtitle">Click on the 6 marked points on the mosaic map to collect the Mystery Cache clues.</p>
+  <p class="subtitle">Click on the 6 marked points on the mosaic map to collect the clues.</p>
 
   <div class="map-container">
     <img src="resources/img/iasi-mosaic.jpg" alt="Iași Mosaic" class="map-image">
 
-    <button type="button" class="pin" id="pin-1" onclick="openModal(1)" aria-label="1. Universitatea Cuza">1</button>
-    <button type="button" class="pin" id="pin-2" onclick="openModal(2)" aria-label="2. Bojdeuca din Țicău">2</button>
-    <button type="button" class="pin" id="pin-3" onclick="openModal(3)" aria-label="3. Ciric">3</button>
-    <button type="button" class="pin" id="pin-4" onclick="openModal(4)" aria-label="4. Turnul Golia">4</button>
-    <button type="button" class="pin" id="pin-5" onclick="openModal(5)" aria-label="5. Palatul Culturii">5</button>
-    <button type="button" class="pin" id="pin-6" onclick="openModal(6)" aria-label="6. Mănăstirea Frumoasa">6</button>
+    <button type="button" class="pin" id="pin-1" onclick="openModal(1)" aria-label="1. Alexandru Ioan Cuza University">1</button>
+    <button type="button" class="pin" id="pin-2" onclick="openModal(2)" aria-label="2. Ion Creangă's Hovel Museum">2</button>
+    <button type="button" class="pin" id="pin-3" onclick="openModal(3)" aria-label="3. Ciric Leisure Park">3</button>
+    <button type="button" class="pin" id="pin-4" onclick="openModal(4)" aria-label="4. Golia Tower">4</button>
+    <button type="button" class="pin" id="pin-5" onclick="openModal(5)" aria-label="5. Palace of Culture">5</button>
+    <button type="button" class="pin" id="pin-6" onclick="openModal(6)" aria-label="6. Frumoasa Monastery">6</button>
   </div>
 
   <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -164,29 +241,31 @@
   </div>
 
   <script>
+    let lastFocusedElement = null;
+
     const clues = {
       1: {
-        title: "1. Universitatea Cuza",
+        title: "1.  Alexandru Ioan Cuza University",
         text: "Indiciul 1 (Universitatea „Alexandru Ioan Cuza”): Completează aici textul sau cifra pentru coordonată."
       },
       2: {
-        title: "2. Bojdeuca din Țicău",
+        title: "2. Ion Creangă's Hovel Museum",
         text: "Indiciul 2 (Bojdeuca din Țicău): Completează aici textul sau cifra pentru coordonată."
       },
       3: {
-        title: "3. Ciric",
+        title: "3. Ciric Leisure Park",
         text: "Indiciul 3 (Ciric): Completează aici textul sau cifra pentru coordonată."
       },
       4: {
-        title: "4. Turnul Golia",
+        title: "4. Golia Tower",
         text: "Indiciul 4 (Turnul Golia): Completează aici textul sau cifra pentru coordonată."
       },
       5: {
-        title: "5. Palatul Culturii",
+        title: "5. Palace of Culture",
         text: "Indiciul 5 (Palatul Culturii): Completează aici textul sau cifra pentru coordonată."
       },
       6: {
-        title: "6. Mănăstirea Frumoasa",
+        title: "6. Frumoasa Monastery",
         text: "Indiciul 6 (Mănăstirea Frumoasa): Completează aici textul sau cifra pentru coordonată."
       }
     };
@@ -194,13 +273,18 @@
     function openModal(id) {
       const data = clues[id];
       if (!data) return;
+      lastFocusedElement = document.activeElement;
       document.getElementById("modalTitle").innerText = data.title;
       document.getElementById("modalText").innerText = data.text;
       document.getElementById("infoModal").style.display = "flex";
+      document.body.style.overflow = "hidden";
+      document.querySelector(".close-btn").focus();
     }
 
     function closeModal() {
       document.getElementById("infoModal").style.display = "none";
+      document.body.style.overflow = "";
+      if (lastFocusedElement) lastFocusedElement.focus();
     }
 
     document.getElementById("infoModal").addEventListener("click", function (event) {
