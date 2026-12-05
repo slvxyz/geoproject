@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Mystery of the Iași Mosaic</title>
+  <title>The Mystery of the Iași Mosaic - GCC1636</title>
   <style>
     * {
       box-sizing: border-box;
@@ -218,25 +218,25 @@
 </head>
 <body>
 
-  <h1>The Mystery of the Iași Mosaic</h1>
-  <p class="subtitle">Click on the 6 marked points on the mosaic map to collect the clues.</p>
+  <h1>The Mystery of the Iași Mosaic - GCC1636</h1>
+  <p class="subtitle">Click on the 6 marked points on the mosaic map and collect the clues.</p>
 
   <div class="map-container">
     <img src="resources/img/iasi-mosaic.jpg" alt="Iași Mosaic" class="map-image">
 
-    <button type="button" class="pin" id="pin-1" onclick="openModal(1)" aria-label="1. Alexandru Ioan Cuza University">1</button>
-    <button type="button" class="pin" id="pin-2" onclick="openModal(2)" aria-label="2. Ion Creangă's Hovel Museum">2</button>
-    <button type="button" class="pin" id="pin-3" onclick="openModal(3)" aria-label="3. Ciric Leisure Park">3</button>
-    <button type="button" class="pin" id="pin-4" onclick="openModal(4)" aria-label="4. Golia Tower">4</button>
-    <button type="button" class="pin" id="pin-5" onclick="openModal(5)" aria-label="5. Palace of Culture">5</button>
-    <button type="button" class="pin" id="pin-6" onclick="openModal(6)" aria-label="6. Frumoasa Monastery">6</button>
+    <button type="button" class="pin" id="pin-1" onclick="openModal(1)" aria-label="1. Alexandru Ioan Cuza University">A</button>
+    <button type="button" class="pin" id="pin-2" onclick="openModal(2)" aria-label="2. Ion Creangă's Hovel Museum">B</button>
+    <button type="button" class="pin" id="pin-3" onclick="openModal(3)" aria-label="3. Ciric River valley">C</button>
+    <button type="button" class="pin" id="pin-4" onclick="openModal(4)" aria-label="4. Golia Tower">D</button>
+    <button type="button" class="pin" id="pin-5" onclick="openModal(5)" aria-label="5. Palace of Culture">E</button>
+    <button type="button" class="pin" id="pin-6" onclick="openModal(6)" aria-label="6. Frumoasa Monastery">F</button>
   </div>
 
   <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-content">
       <button type="button" class="close-btn" onclick="closeModal()" aria-label="Închide">&times;</button>
-      <h2 id="modalTitle">Obiectiv</h2>
-      <p id="modalText">Textul indiciului.</p>
+      <h2 id="modalTitle">Tourist attraction</h2>
+      <p id="modalText">Question</p>
     </div>
   </div>
 
@@ -245,28 +245,28 @@
 
     const clues = {
       1: {
-        title: "1.  Alexandru Ioan Cuza University",
-        text: "Indiciul 1 (Universitatea „Alexandru Ioan Cuza”): Completează aici textul sau cifra pentru coordonată."
+        title: "A. - Alexandru Ioan Cuza University",
+        text: "How many faculties were initially established when the University of Iași was founded?"
       },
       2: {
-        title: "2. Ion Creangă's Hovel Museum",
-        text: "Indiciul 2 (Bojdeuca din Țicău): Completează aici textul sau cifra pentru coordonată."
+        title: "B. - Ion Creangă's Hovel Museum",
+        text: "How many rooms are in Ion Creangă's little house?"
       },
       3: {
-        title: "3. Ciric Leisure Park",
-        text: "Indiciul 3 (Ciric): Completează aici textul sau cifra pentru coordonată."
+        title: "C. - Ciric River valley",
+        text: "How many artificial lakes are located along the Ciric River valley?"
       },
       4: {
-        title: "4. Golia Tower",
-        text: "Indiciul 4 (Turnul Golia): Completează aici textul sau cifra pentru coordonată."
+        title: "D. - Golia Tower",
+        text: "What is the width of one side of Golia Tower?"
       },
       5: {
-        title: "5. Palace of Culture",
-        text: "Indiciul 5 (Palatul Culturii): Completează aici textul sau cifra pentru coordonată."
+        title: "E. - Palace of Culture",
+        text: "How many museums are located within the Palace of Culture?"
       },
       6: {
-        title: "6. Frumoasa Monastery",
-        text: "Indiciul 6 (Mănăstirea Frumoasa): Completează aici textul sau cifra pentru coordonată."
+        title: "F. - Frumoasa Monastery",
+        text: "How many domes does the main church of Frumoasa Monastery have?"
       }
     };
 
