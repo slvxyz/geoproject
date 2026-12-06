@@ -1,9 +1,14 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Mystery of the Iași Mosaic - GCC1636</title>
+  <meta name="description" content="The Mystery of the Iași Mosaic.">
+  <meta property="og:title" content="The Mystery of the Iași Mosaic - GCC1636">
+  <meta property="og:description" content="The Mystery of the Iași Mosaic.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="resources/img/iasi-mosaic.jpg">
   <style>
     * {
       box-sizing: border-box;
@@ -91,12 +96,12 @@
       outline: none;
     }
 
-    #pin-1 { top: 18.50%; left: 18%; }  /* A. UAIC */
-    #pin-2 { top: 17%; left: 37.50%; }  /* B. Ion Creanga */
-    #pin-3 { top: 20.47%; left: 69.70%; }  /* C. Ciric */
-    #pin-4 { top: 27%; left: 49%; }  /* D. Golia Tower */
-    #pin-5 { top: 46.50%; left: 61%; }  /* E. Palace of Culture */
-    #pin-6 { top: 69%; left: 40%; }  /* F. Frumoasa Monastery */
+    #pin-1 { top: 18.50%; left: 18%; }    /* A. UAIC University */
+    #pin-2 { top: 17%; left: 37.50%; }    /* B. Ion Creanga Museum  */
+    #pin-3 { top: 20.47%; left: 69.70%; } /* C. Ciric River valley  */
+    #pin-4 { top: 27%; left: 49%; }       /* D. Golia Tower */
+    #pin-5 { top: 46.50%; left: 61%; }    /* E. Palace of Culture */
+    #pin-6 { top: 69%; left: 40%; }       /* F. Frumoasa Monastery */
 
     .modal {
       display: none;
@@ -234,30 +239,34 @@
 
   <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-content">
-      <button type="button" class="close-btn" onclick="closeModal()" aria-label="Închide">&times;</button>
+      <button type="button" class="close-btn" onclick="closeModal()" aria-label="Close">&times;</button>
       <h2 id="modalTitle">Tourist attraction</h2>
       <p id="modalText">Question</p>
     </div>
   </div>
 
   <script>
+    const modal = document.getElementById("infoModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const closeButton = document.querySelector(".close-btn");
     let lastFocusedElement = null;
 
     const clues = {
       1: {
-        title: "A. - Alexandru Ioan Cuza University",
+        title: "A. - Alexandru Ioan Cuza University.",
         text: "How many faculties were initially established when the University of Iași was founded?"
       },
       2: {
-        title: "B. - Ion Creangă's Hovel Museum",
+        title: "B. - Ion Creangă's Hovel Museum.",
         text: "How many rooms are in Ion Creangă's little house?"
       },
       3: {
-        title: "C. - Ciric River valley",
+        title: "C. - Ciric River valley.",
         text: "How many artificial lakes are located along the Ciric River valley?"
       },
       4: {
-        title: "D. - Golia Tower",
+        title: "D. - Golia Tower.",
         text: "What is the width of one side of Golia Tower?"
       },
       5: {
@@ -265,26 +274,36 @@
         text: "How many museums are located within the Palace of Culture?"
       },
       6: {
-        title: "F. - Frumoasa Monastery",
+        title: "F. - Frumoasa Monastery.",
         text: "How many domes does the main church of Frumoasa Monastery have?"
       }
     };
 
     function openModal(id) {
       const data = clues[id];
-      if (!data) return;
+
+      if (!data) {
+        console.warn(`Missing information for point ${id}.`);
+        return;
+      }
+
       lastFocusedElement = document.activeElement;
-      document.getElementById("modalTitle").innerText = data.title;
-      document.getElementById("modalText").innerText = data.text;
-      document.getElementById("infoModal").style.display = "flex";
+      modalTitle.innerText = data.title;
+      modalText.innerText = data.text;
+      modal.style.display = "flex";
       document.body.style.overflow = "hidden";
-      document.querySelector(".close-btn").focus();
+      closeButton.focus();
     }
 
     function closeModal() {
-      document.getElementById("infoModal").style.display = "none";
+      const modal = document.getElementById("infoModal");
+
+      modal.style.display = "none";
       document.body.style.overflow = "";
-      if (lastFocusedElement) lastFocusedElement.focus();
+
+      if (lastFocusedElement) {
+        lastFocusedElement.focus();
+      }
     }
 
     document.getElementById("infoModal").addEventListener("click", function (event) {
@@ -294,8 +313,29 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
+      const modal = document.getElementById("infoModal");
+
+      if (event.key === "Escape" && modal.style.display === "flex") {
         closeModal();
+      }
+
+      if (event.key === "Tab" && modal.style.display === "flex") {
+        const focusableElements = modal.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+
+        if (focusableElements.length === 0) return;
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault();
+          lastElement.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+          event.preventDefault();
+          firstElement.focus();
+        }
       }
     });
   </script>

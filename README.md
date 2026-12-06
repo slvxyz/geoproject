@@ -1,2 +1,2 @@
 # geoproject
-Some ideas about Geo.
+Some small projects about Geo.
